@@ -1,8 +1,15 @@
 {
+  "version": 2,
+  "builds": [
+    {
+      "src": "frontend/Dockerfile",
+      "use": "@vercel/docker"
+    }
+  ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "Dockerfile.vercel"
+      "dest": "frontend/Dockerfile"
     }
   ]
 }
