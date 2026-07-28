@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  ildis_db:
+    image: mysql:8.0
+    container_name: ildis_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: ildis_db
+      MYSQL_USER: ildis_user
+      MYSQL_PASSWORD: SecretPassword123!
+      MYSQL_ROOT_PASSWORD: RootPassword123!
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    container_name: ildis_backend
+    restart: always
+    ports:
+      - "8000:80"
+    environment:
+      DB_HOST: ildis_db
+      DB_NAME: ildis_db
+      DB_USER: ildis_user
+      DB_PASSWORD: SecretPassword123!
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - ildis_db
+
+  frontend:
+    build: ./frontend
+    container_name: ildis_frontend
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      DB_HOST: ildis_db
+      DB_NAME: ildis_db
+      DB_USER: ildis_user
+      DB_PASSWORD: SecretPassword123!
+    volumes:
+      - ./frontend:/var/www/html
+    depends_on:
+      - ildis_db
+
+volumes:
+  db_data:
